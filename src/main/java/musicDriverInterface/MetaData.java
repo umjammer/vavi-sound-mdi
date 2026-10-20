@@ -123,20 +123,11 @@ public class MetaData {
 
     @Override
     public String toString() {
-        return new StringJoiner(", ", MetaData.class.getSimpleName() + "[", "]")
-                .add("TrackName='" + items.get(Tag.Title) + "'")
-                .add("TrackNameJ='" + items.get(Tag.TitleJ) + "'")
-                .add("GameName='" + items.get(Tag.GameTitle) + "'")
-                .add("GameNameJ='" + items.get(Tag.GameTitleJ) + "'")
-                .add("SystemName='" + items.get(Tag.GameSystem) + "'")
-                .add("SystemNameJ='" + items.get(Tag.GameSystemJ) + "'")
-                .add("Composer='" + items.get(Tag.Composer) + "'")
-                .add("ComposerJ='" + items.get(Tag.ComposerJ) + "'")
-                .add("Converted='" + items.get(Tag.Maker) + "'")
-                .add("Notes='" + items.get(Tag.Note) + "'")
-                .add("VGMBy='" + items.get(Tag.Developer) + "'")
-                .add("Version='" + items.get(Tag.SongSrcVersion) + "'")
-                .add("UsedChips='" + items.get(Tag.Chip) + "'")
-                .toString();
+        // every tag set, by its own name; hand-written labels fell out of step with the tags
+        StringJoiner sj = new StringJoiner(", ", MetaData.class.getSimpleName() + "[", "]");
+        for (Tag tag : Tag.values()) {
+            if (items.containsKey(tag)) sj.add(tag + "='" + items.get(tag) + "'");
+        }
+        return sj.toString();
     }
 }

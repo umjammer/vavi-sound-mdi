@@ -9,7 +9,7 @@ public class ChipDatum {
     public int port;
     public int address;
     public int data;
-    private int time;
+    private final int time;
     public Object additionalData;
 
     public ChipDatum(int port, int address, int data) {
